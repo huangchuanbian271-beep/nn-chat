@@ -1,7 +1,7 @@
 {
-  "name": "nn-chat",
+  "name": "lesson-log",
   "version": "1.0.0",
-  "description": "NNチャット",
+  "description": "授業記録",
   "main": "index.js",
   "scripts": {
     "test": "node --test"
@@ -10,7 +10,6 @@
   "dependencies": {
     "@prisma/client": "5.13.0",
     "cookies": "0.9.1",
-    "dayjs": "1.11.10",
     "http-auth": "4.2.0",
     "prisma": "5.13.0",
     "pug": "3.0.3"

@@ -1,0 +1,49 @@
+doctype html
+html(lang="ja" data-bs-theme=currentTheme)
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+      crossorigin="anonymous")
+    link(rel="stylesheet" href="style.css")
+    title 授業記録
+  body
+    div.container.py-4
+      div.d-flex.justify-content-between.align-items-center.mb-4
+        h1.h3.mb-0 授業記録
+        div.d-flex.align-items-center.gap-2
+          span.text-body-secondary.small #{user}
+          a.btn.btn-outline-secondary.btn-sm(href="/changeTheme") #{currentTheme === 'light' ? 'ダーク' : 'ライト'}
+          a.btn.btn-outline-secondary.btn-sm(href="/logout") ログアウト
+
+      form.row.g-2.mb-4(method="post" action="/lessons" name="lesson-form")
+        div.col-sm-4
+          label.form-label.visually-hidden(for="lessonDate") 何月何日
+          input#lessonDate.form-control(type="text" name="lessonDate" placeholder="何月何日（例: 11月28日）" required)
+        div.col-sm-6
+          label.form-label.visually-hidden(for="lessonName") 授業名 第〇回
+          input#lessonName.form-control(type="text" name="lessonName" placeholder="授業名 第〇回（例: Webアプリケーション開発 第1回）" required)
+        div.col-sm-2.d-grid
+          button.btn.btn-primary(type="submit") 追加
+        input(type="hidden" name="oneTimeToken" value=oneTimeToken)
+
+      if lessons.length === 0
+        p.text-body-secondary まだ授業記録はありません。
+      else
+        div.list-group
+          each lesson in lessons
+            div.list-group-item.d-flex.justify-content-between.align-items-center
+              div
+                span.me-3.text-body-secondary #{lesson.lessonDate}
+                span #{lesson.lessonName}
+              if lesson.createdBy === user
+                form.mb-0(method="post" action="/lessons/delete")
+                  input(type="hidden" name="id" value=lesson.id)
+                  input(type="hidden" name="oneTimeToken" value=oneTimeToken)
+                  button.btn.btn-outline-danger.btn-sm(type="submit") 削除
+
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+      integrity="sha256-qlPVgvl+tZTCpcxYJFdHB/m6mDe84wRr+l81VoYPTgQ="
+      crossorigin="anonymous")
+    script(src="lesson-log.js")

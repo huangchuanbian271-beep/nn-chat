@@ -1,12 +1,1 @@
-body.container {
-  padding-top: 70px;
-  padding-bottom: 200px;
-}
-
-:root {
-  scroll-behavior: auto;
-}
-p.card-text {
-  white-space: pre-wrap;
-  word-break: break-all;
-}
+/* Bootstrap 5 標準テーマを利用するため追加スタイルは最小限 */
